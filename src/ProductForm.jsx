@@ -22,10 +22,25 @@ const ProductForm = ({ open, onClose, onSave, product }) => {
 
   useEffect(() => {
     if (product) setForm(product);
+    else {
+      setForm({
+        name: "",
+        price: "",
+        category: "",
+        stock: "",
+        description: "",
+        isActive: true,
+        tags: [],
+      });
+    }
   }, [product]);
 
   const handleChange = (e) => {
     setForm({ ...form, [e.target.name]: e.target.value });
+  };
+
+  const handleTagChange = (e) => {
+    setForm({ ...form, tags: e.target.value.split(",").map((t) => t.trim()) });
   };
 
   const validate = () => {
@@ -88,6 +103,14 @@ const ProductForm = ({ open, onClose, onSave, product }) => {
           type="number"
           value={form.stock}
           onChange={handleChange}
+        />
+        <TextField
+          fullWidth
+          margin="dense"
+          label="Tags (comma separated)"
+          name="tags"
+          value={form.tags.join(", ")}
+          onChange={handleTagChange}
         />
         <TextField
           fullWidth

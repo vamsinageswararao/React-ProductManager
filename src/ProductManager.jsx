@@ -30,7 +30,7 @@ const ProductManager = () => {
       .catch(() => {
         console.log("No data from server");
       });
-  });
+  }, []);
 
   const handleSearch = useMemo(
     () => debounce((val) => setSearch(val), 500),
@@ -54,7 +54,7 @@ const ProductManager = () => {
         {
           ...product,
           id: prev.length + 1,
-          createdAt: new Date().toLocaleDateString(),
+          createdAt: new Date().toISOString(),
         },
       ]);
     }
@@ -80,7 +80,10 @@ const ProductManager = () => {
         <Button
           variant="contained"
           startIcon={<AddIcon />}
-          onClick={() => setOpenForm(true)}
+          onClick={() => {
+            setOpenForm(true);
+            setEditProduct(false);
+          }}
           sx={{ ml: 2, float: { md: "right" } }}
         >
           Add Product
